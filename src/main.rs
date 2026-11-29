@@ -315,7 +315,6 @@ fn main() {
     // Scan
     if args.scan {
         print_zasto_logo();
-        println!("{}", show_selection_menu);
         println!("Key: {}", key_string);
         println!("Model: {}", model);
         println!("Focused path: {}", path);
