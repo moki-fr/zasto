@@ -1,5 +1,18 @@
 # Zasto's Changelog
 
+### 1.0.0 
+
+**Features**
+- Stable release !!!
+
+**Bug fixing**
+- Removed some debugging prints
+
+**Notes**
+That's our first stable Rust release for Zasto ! No major changes from the previous commit. 
+
+---
+
 ### 0.5.0
 
 **Features**
