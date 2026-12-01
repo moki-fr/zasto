@@ -1,5 +1,17 @@
 # Zasto's Changelog
 
+---
+
+### 1.1.0 
+
+**Features**
+- GB counter 
+
+**Notes**
+After a scan (without --json or --output flag), you'll see how much was deleted (disk usage before in GB and after)
+
+---
+
 ### 1.0.0 
 
 **Features**

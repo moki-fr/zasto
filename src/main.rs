@@ -25,6 +25,8 @@ use std::path::{Path, PathBuf};
 
 use std::io::{BufWriter, Write};
 
+use crate::scanner::get_disk_usage;
+
 fn main() {
     // Args
 
@@ -465,6 +467,9 @@ fn main() {
         if !show_selection_menu {
             exit(0);
         }
+
+        // DISPLAYING SCAN RESULT CODE
+
         let mut displayed_path: Vec<String> = Vec::new(); // paths to be displayed in the selection menu
 
         for line in path_list.lines() {
@@ -474,6 +479,13 @@ fn main() {
         }
 
         print!("\x1B[2J\x1B[1;1H"); // clears term
+
+        let mut disk_usage_before: (u64, u64) = (0, 0);
+
+        match get_disk_usage() {
+            Ok(t) => disk_usage_before = t,
+            Err(_) => fancy_print(WarningPrint, "Error while getting disk usage"),
+        }
 
         let selected_paths: Vec<String>;
 
@@ -536,6 +548,26 @@ fn main() {
                 print!("\"{}\" ", file);
             }
             print!("\n```");
+        }
+
+        // if last disk check work
+        if disk_usage_before != (0, 0) {
+            let mut disk_usage_after: (u64, u64) = (0, 0);
+
+            match get_disk_usage() {
+                Ok(t) => disk_usage_after = t,
+                Err(_) => {
+                    //
+                }
+            }
+
+            let disk_space_before = (disk_usage_before.0 - disk_usage_before.1) / 1_073_741_824; // dividing by 1B to translate to Gigabytes
+            let disk_space_after = (disk_usage_after.0 - disk_usage_after.1) / 1_073_741_824;
+
+            println!(
+                "Disk usage: {}GB -> {}GB",
+                disk_space_before, disk_space_after
+            )
         }
     }
 }

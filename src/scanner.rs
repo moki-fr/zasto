@@ -67,3 +67,16 @@ pub fn sort_results(
 
     first_values
 }
+
+pub fn get_disk_usage() -> Result<(u64, u64), std::io::Error> {
+    #[cfg(target_os = "windows")]
+    let path = String::from(r"C:\");
+
+    #[cfg(not(target_os = "windows"))]
+    let path = String::from("/");
+
+    let total = fs2::total_space(&path)?;
+    let available = fs2::available_space(path)?;
+
+    Ok((total, available))
+}
